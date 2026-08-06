@@ -28,7 +28,10 @@ export const api = axios.create({
   },
 });
 
-// Request Interceptor: Inject JWT token into Authorization header
+/**
+ * Request Interceptor
+ * Injects JWT access token into outgoing Authorization headers if present in auth state.
+ */
 api.interceptors.request.use(
   (config) => {
     const token = useAuthStore.getState().token;
@@ -42,7 +45,10 @@ api.interceptors.request.use(
   }
 );
 
-// Response Interceptor: Handle auto-token refresh on 401
+/**
+ * Response Interceptor
+ * Manages 401 Unauthorized errors by attempting token refresh and retrying queued requests.
+ */
 let isRefreshing = false;
 let failedQueue: { resolve: (token: string) => void; reject: (error: any) => void }[] = [];
 
@@ -116,7 +122,9 @@ api.interceptors.response.use(
   }
 );
 
-// ==================== API SERVICES ====================
+/* -------------------------------------------------------------------------- */
+/*                                API SERVICES                                */
+/* -------------------------------------------------------------------------- */
 
 export const authService = {
   sendOtp: async (phone: string): Promise<{ message: string; phone: string }> => {
@@ -125,7 +133,7 @@ export const authService = {
       return res.data;
     } catch (err: any) {
       console.warn('Backend send-otp failed, operating in fallback/demo mode:', err?.message);
-      // Fallback for demo / offline backend
+      // Returns offline demo payload if backend connection is unreachable
       return { message: 'OTP sent successfully to ' + phone, phone };
     }
   },
@@ -136,7 +144,7 @@ export const authService = {
       return res.data;
     } catch (err: any) {
       console.warn('Backend verify-otp failed, operating in fallback/demo mode:', err?.message);
-      // Fallback demo tokens
+      // Generates mock JWT tokens for offline client state
       return {
         access_token: `demo_access_token_${Date.now()}`,
         refresh_token: `demo_refresh_token_${Date.now()}`,
@@ -151,7 +159,7 @@ export const authService = {
       return res.data;
     } catch (err: any) {
       console.warn('Backend getMe failed, operating in fallback/demo user mode:', err?.message);
-      // Fallback demo farmer profile
+      // Returns mock farmer profile payload for offline client state
       return {
         id: 'demo_farmer_1',
         phone: '+919876543210',
