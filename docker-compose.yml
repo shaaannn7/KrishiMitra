@@ -1,0 +1,135 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: krishimitra_db
+    restart: always
+    environment:
+      POSTGRES_USER: krishimitra
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: krishimitra_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - krishimitra_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U krishimitra -d krishimitra_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: krishimitra_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - krishimitra_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: krishimitra_backend
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - APP_NAME=KrishiMitra
+      - APP_VERSION=1.0.0
+      - DEBUG=False
+      - SECRET_KEY=38ad9a6efd8721c5f87b8d80f8b8ad097e108ba53066f77cd89c2beef089f07a
+      - ALGORITHM=HS256
+      - DATABASE_URL=postgresql+asyncpg://krishimitra:password@postgres:5432/krishimitra_db
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+      - CORS_ORIGINS=http://localhost,http://localhost:3000,https://krishimitra.in
+      - OTP_SENDER_URL=http://otp_sender:3000
+      - OTP_SENDER_API_KEY=my-super-secret-otp-api-key
+    ports:
+      - "8000:8000"
+    networks:
+      - krishimitra_net
+
+  otp_sender:
+    build:
+      context: ./cinnabar-otp-sender
+      dockerfile: Dockerfile
+    container_name: krishimitra_otp_sender
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - PRIVATE_API_KEY=my-super-secret-otp-api-key
+      - NAME=KrishiMitraOTP
+      - SESSION=krishimitra_session
+      - PORT=3000
+      - AUTH_NAME=admin
+      - AUTH_PASSWORD=admin
+      - DB_NAME=krishimitra_db
+      - DB_USER=krishimitra
+      - DB_HOST=postgres
+      - DB_DRIVER=postgres
+      - DB_PASSWORD=password
+      - DB_SSL=false
+    ports:
+      - "3001:3000"
+    networks:
+      - krishimitra_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: krishimitra_frontend
+    restart: always
+    depends_on:
+      - backend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    ports:
+      - "3000:3000"
+    networks:
+      - krishimitra_net
+
+  nginx:
+    image: nginx:stable-alpine
+    container_name: krishimitra_nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - krishimitra_net
+
+networks:
+  krishimitra_net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local

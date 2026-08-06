@@ -1,0 +1,31 @@
+# Next.js Frontend Dependencies
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/tests/selenium/node_modules/
+
+# Python Backend Dependencies
+backend/venv/
+backend/__pycache__/
+backend/**/*.pyc
+backend/.pytest_cache/
+backend/app/static/
+
+# Database Caches
+*.db
+backend/krishimitra.db
+
+# Environmental configurations
+.env
+.env.local
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# IDE & OS files
+.DS_Store
+.idea/
+.vscode/
+*.pem
+*.log
