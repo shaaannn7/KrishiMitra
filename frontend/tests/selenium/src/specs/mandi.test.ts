@@ -19,7 +19,8 @@ describe('KrishiMitra Mandi Market Price Tests', () => {
     await loginPage.enterPhone('9876543210');
     await loginPage.clickSendOTP();
     await loginPage.enterOTP('123456');
-    await loginPage.clickVerify();
+    // clickVerify is skipped because entering the 6th digit auto-submits verification
+    // await loginPage.clickVerify(); 
 
     // 2. Wait for redirect to dashboard
     await loginPage.waitForUrlToContain('/dashboard');

@@ -367,33 +367,36 @@ export default function RegisterPage() {
                         <span className="text-xl">🇮🇳</span>
                         <span className="text-white/90 font-semibold text-sm">+91</span>
                       </div>
-                      <input
-                        id="phone-input"
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => updateField('phone', e.target.value.replace(/\D/g, '').slice(0, 10))}
-                        placeholder={t('enter10Digit', 'auth')}
-                        className="flex-1 border border-white/10 rounded-2xl px-4 py-3.5 text-white placeholder:text-white/30 outline-none focus:border-emerald-500 transition-all bg-white/5 focus:bg-white/10 text-sm focus:shadow-[0_0_15px_rgba(16,185,129,0.2)]"
-                      />
-                      <motion.button
-                        id="send-otp-btn"
-                        onClick={handleSendOTP}
-                        disabled={formData.phone.length !== 10 || otpVerified || otpLoading}
-                        whileTap={{ scale: 0.96 }}
-                        className={`px-4 py-3.5 rounded-2xl text-xs font-bold transition-all whitespace-nowrap ${
-                          otpVerified
-                            ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 shadow-[0_0_10px_rgba(16,185,129,0.3)]'
-                            : 'bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-50 shadow-[0_0_15px_rgba(16,185,129,0.4)]'
-                        }`}
-                      >
-                        {otpLoading ? (
-                          <Loader2 size={14} className="animate-spin" />
-                        ) : otpVerified ? (
-                          language === 'hi' ? '✓ सत्यापित' : '✓ Verified'
-                        ) : (
-                          t('sendOtp', 'auth')
-                        )}
-                      </motion.button>
+                      <div className="relative flex-1">
+                        <input
+                          id="phone-input"
+                          type="tel"
+                          value={formData.phone}
+                          onChange={(e) => updateField('phone', e.target.value.replace(/\D/g, '').slice(0, 10))}
+                          placeholder={t('enter10Digit', 'auth')}
+                          className="w-full border border-white/10 rounded-2xl pl-4 pr-28 py-3.5 text-white placeholder:text-white/30 outline-none focus:border-emerald-500 transition-all bg-white/5 focus:bg-white/10 text-sm focus:shadow-[0_0_15px_rgba(16,185,129,0.2)]"
+                        />
+                        <motion.button
+                          id="send-otp-btn"
+                          type="button"
+                          onClick={handleSendOTP}
+                          disabled={formData.phone.length !== 10 || otpVerified || otpLoading}
+                          whileTap={{ scale: 0.96 }}
+                          className={`absolute right-1.5 top-1.5 bottom-1.5 px-3 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center justify-center ${
+                            otpVerified
+                              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 shadow-[0_0_10px_rgba(16,185,129,0.3)]'
+                              : 'bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-50 shadow-[0_0_15px_rgba(16,185,129,0.4)]'
+                          }`}
+                        >
+                          {otpLoading ? (
+                            <Loader2 size={12} className="animate-spin" />
+                          ) : otpVerified ? (
+                            language === 'hi' ? 'सत्यापित' : 'Verified'
+                          ) : (
+                            t('sendOtp', 'auth')
+                          )}
+                        </motion.button>
+                      </div>
                     </div>
                   </div>
 
