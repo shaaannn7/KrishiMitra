@@ -1,0 +1,26 @@
+# KrishiMitra UI & Engineering Cursor Rules
+
+## Golden UI Rules
+1. **Dark Forest Aesthetic**: All UI surfaces must use `#0A0F0D` (bg), `#0F1510` (card surface), and `#141B15` (input/elevated surface).
+2. **Emerald Accent Discipline**: Use `#10B981` (Emerald) exclusively for primary active elements, status badges, and key CTA highlights. Never introduce competing decorative accent colors.
+3. **No Pure Black / Hardcoded Hex**: Never use `#000` or `text-black`. Use `--fg-1` (`#F0EDE8`) for primary text and `--fg-2` (`#9BA89D`) for secondary text.
+4. **Logical Layout Properties**: Use logical spacing classes (`ps-*`, `pe-*`, `ms-*`, `me-*`) instead of physical LTR properties (`pl-*`, `pr-*`, `ml-*`, `mr-*`).
+5. **Tailwind v4 Size Utility**: Replace `w-X h-X` with `size-X` (e.g. `size-5`, `size-8`, `size-12`).
+6. **Card & Radius Mathematics**: Maintain container scaling math (`inner_radius = outer_radius - padding`). Outer containers use `rounded-2xl` (24px) with inner cards using `rounded-xl` (12px).
+7. **Accessibility & Touch Targets**: All interactive controls must maintain a minimum touch target height of 44px with visible focus rings (`focus:ring-2 focus:ring-emerald-500/50`).
+8. **Interactive Micro-Feedback**: Apply `active:scale-[0.97]` spring responses on clickable buttons and cards.
+9. **Empty & Loading States**: Every data surface must render a dedicated loading skeleton and empty state notice when data is empty or pending.
+10. **Composition**: Always compose classNames using the `cn()` helper utility.
+
+## Design Tokens Reference
+- `--bg`: `#0A0F0D`
+- `--surface-1`: `#0F1510`
+- `--surface-2`: `#141B15`
+- `--surface-3`: `#1A2219`
+- `--fg-1`: `#F0EDE8`
+- `--fg-2`: `#9BA89D`
+- `--fg-3`: `#5C6B5F`
+- `--primary`: `#10B981`
+- `--sky`: `#0EA5E9`
+- `--amber`: `#F59E0B`
+- `--red`: `#EF4444`
