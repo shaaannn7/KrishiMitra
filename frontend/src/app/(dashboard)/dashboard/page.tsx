@@ -275,33 +275,40 @@ export default function DashboardPage() {
              </div>
            </div>
            
-           <div className="space-y-2 mb-4 flex-1 overflow-y-auto pr-1 scrollbar-none">
-              {tasks.map(task => (
-                 <div 
-                   key={task.id} 
-                   onClick={() => toggleTask(task.id)} 
-                   className={cn(
-                     "p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-colors group", 
-                     task.done ? "bg-[#141B15] border-white/[0.06] opacity-50" : "bg-[#141B15] border-white/[0.06] hover:border-white/[0.14]"
-                   )}
-                 >
-                    <div className="flex items-center gap-3">
-                       <div className={cn(
-                         "size-5 rounded border flex items-center justify-center transition-colors shrink-0", 
-                         task.done ? "bg-emerald-500 border-emerald-500 text-[#0F1510]" : "border-white/[0.14] group-hover:border-emerald-500 text-transparent"
-                       )}>
-                          <CheckSquare className="size-3.5" />
-                       </div>
-                       <div className={cn(
-                         "text-sm text-pretty", 
-                         task.done ? "text-[#9BA89D] line-through" : "text-[#F0EDE8]"
-                       )}>
-                         {task.text}
-                       </div>
-                    </div>
-                    <div className="text-xs text-[#5C6B5F] font-medium tabular-nums ml-2 shrink-0">{task.time}</div>
-                 </div>
-              ))}
+           <div className="space-y-2 mb-4 flex-1 overflow-y-auto pr-1 scrollbar-none flex flex-col">
+              {tasks.length === 0 ? (
+                <div className="text-center py-8 text-sm text-[#5C6B5F] flex flex-col items-center justify-center gap-2 flex-1">
+                  <Sprout className="size-8 text-emerald-500/30 animate-pulse" />
+                  <span>All caught up! No tasks for today.</span>
+                </div>
+              ) : (
+                tasks.map(task => (
+                  <div 
+                    key={task.id} 
+                    onClick={() => toggleTask(task.id)} 
+                    className={cn(
+                      "p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-colors group", 
+                      task.done ? "bg-[#141B15] border-white/[0.06] opacity-50" : "bg-[#141B15] border-white/[0.06] hover:border-white/[0.14]"
+                    )}
+                  >
+                     <div className="flex items-center gap-3">
+                        <div className={cn(
+                          "size-5 rounded border flex items-center justify-center transition-colors shrink-0", 
+                          task.done ? "bg-emerald-500 border-emerald-500 text-[#0F1510]" : "border-white/[0.14] group-hover:border-emerald-500 text-transparent"
+                        )}>
+                           <CheckSquare className="size-3.5" />
+                        </div>
+                        <div className={cn(
+                          "text-sm text-pretty", 
+                          task.done ? "text-[#9BA89D] line-through" : "text-[#F0EDE8]"
+                        )}>
+                          {task.text}
+                        </div>
+                     </div>
+                     <div className="text-xs text-[#5C6B5F] font-medium tabular-nums ml-2 shrink-0">{task.time}</div>
+                  </div>
+                ))
+              )}
            </div>
            
            <form onSubmit={addTask} className="flex gap-2 mt-auto">
