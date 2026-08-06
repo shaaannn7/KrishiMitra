@@ -306,13 +306,13 @@ function Navbar() {
               </button>
               <Link
                 href="/login"
-                className="text-sm font-medium text-[#9BA89D] hover:text-[#F0EDE8] px-4 py-2 rounded-xl hover:bg-white/5 transition-all"
+                className="text-sm font-medium text-[#9BA89D] hover:text-[#F0EDE8] px-4 min-h-[44px] inline-flex items-center justify-center rounded-xl hover:bg-white/5 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
               >
                 Login
               </Link>
               <Link
                 href="/register"
-                className="text-sm font-semibold px-5 py-2 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl transition-all duration-200 active:scale-[0.97]"
+                className="text-sm font-semibold px-5 min-h-[44px] inline-flex items-center justify-center bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl transition-all duration-200 active:scale-[0.97] focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
               >
                 Get Started Free
               </Link>
@@ -321,7 +321,7 @@ function Navbar() {
             {/* Mobile menu button */}
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden p-2 rounded-xl bg-white/5 border border-white/[0.09] text-[#9BA89D]"
+              className="md:hidden size-11 rounded-xl bg-white/5 border border-white/[0.09] text-[#9BA89D] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
               aria-label="Toggle menu"
             >
               {menuOpen ? <X size={18} /> : <Menu size={18} />}
